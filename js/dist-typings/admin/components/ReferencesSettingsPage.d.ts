@@ -8,7 +8,7 @@ type FieldOptions = {
 };
 export default class ReferencesSettingsPage extends ExtensionPage {
     content(): JSX.Element;
-    sections(vnode: Mithril.VnodeDOM<any, this>): ItemList<unknown>;
+    sections(vnode: Mithril.VnodeDOM<any, this>): ItemList<Mithril.Children>;
     saveSettings(e: SaveSubmitEvent): Promise<void>;
     protected clampNumber(name: string): void;
     protected field(name: string, options: FieldOptions): Mithril.Children;
