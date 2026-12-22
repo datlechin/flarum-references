@@ -123,6 +123,10 @@ Register a new reference target, such as a wiki page:
 
 `WikiPageTarget` implements `Datlechin\References\Contract\ReferenceTarget`. Its `query()` method must apply `whereVisibleTo($actor)`, otherwise reference counts can include items the user cannot see.
 
+## Sponsors
+
+If this extension is useful to you, you can sponsor the work via [GitHub Sponsors](https://github.com/sponsors/datlechin) or [Buy Me a Coffee](https://buymeacoffee.com/ngoquocdat).
+
 ## Links
 
 - [Discuss](https://discuss.flarum.org/d/39830-references)
