@@ -14,6 +14,7 @@ namespace Datlechin\References\Tests\integration;
 use Datlechin\References\Reference;
 use Datlechin\References\ReferenceOrigin;
 use Flarum\Discussion\Discussion;
+use Flarum\Extend;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
 use PHPUnit\Framework\Attributes\Test;
@@ -32,6 +33,9 @@ class RecordsALinkToADiscussionTest extends TestCase
         parent::setUp();
 
         $this->extension('datlechin-references');
+
+        // Flarum 2.1 also refuses an edit made right after posting.
+        $this->extend((new Extend\ThrottleApi())->remove('postTimeout'));
 
         $this->prepareDatabase([
             'users' => [$this->normalUser()],
